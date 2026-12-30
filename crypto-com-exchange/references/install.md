@@ -20,7 +20,9 @@ cdcx --version
 ## Install via curl (direct binary)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/crypto-com/cdcx-cli/main/install.sh | sh
+curl -fsSL -o cdcx-install.sh https://raw.githubusercontent.com/crypto-com/cdcx-cli/main/install.sh
+less cdcx-install.sh    # read it before running
+sh cdcx-install.sh
 ```
 
 Downloads the pre-built Rust binary for your platform (macOS arm64/x64, Linux x64).
