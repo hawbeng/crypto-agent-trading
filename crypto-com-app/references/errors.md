@@ -189,7 +189,7 @@ The scripts handle these internally, but for reference:
 
 If a command fails unexpectedly:
 
-1. **Check env vars** — `echo $CDC_API_KEY` should return a value (not empty)
+1. **Check env vars** — run `echo "CDC_API_KEY=${CDC_API_KEY:+set}" "CDC_API_SECRET=${CDC_API_SECRET:+set}"`; both should print `set`. This never prints the values, which must stay out of the conversation
 2. **Check API key status** — run `npx tsx ./scripts/account.ts trading-limit` (from the skill directory). If it returns successfully, the key is valid.
 3. **Check network** — can the machine reach `https://wapi.crypto.com`?
 4. **Check Node version** — `node --version` should be 18+

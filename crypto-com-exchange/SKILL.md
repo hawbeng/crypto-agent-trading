@@ -25,7 +25,7 @@ Trade on Crypto.com Exchange using the `cdcx` CLI. Covers spot, derivatives, adv
 2. Authenticate: run `cdcx auth login --oauth` — opens browser for OAuth, no manual key entry needed
 3. Verify: `cdcx account summary -o json`
 
-If `cdcx account summary` fails with "No credentials found", immediately execute `cdcx auth login --oauth` via Bash (with ~120s timeout for browser callback).
+If `cdcx account summary` fails with "No credentials found", run `cdcx auth login --oauth` (with ~120s timeout for browser callback). If the command is blocked by a permission rule, ask the user to run it themselves.
 
 
 ## Capabilities

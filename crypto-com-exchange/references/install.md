@@ -66,13 +66,13 @@ npx @cryptocom/cdcx-cli@latest market ticker BTC_USDT
 
 ## AI Agent Plugin Install
 
-For AI coding tools (Claude Code, Cursor, Codex), the CLI is available as a plugin:
+For AI coding tools (Claude Code, Cursor, Codex), the CLI can run as an MCP server:
 
 ```bash
 # Claude Code
-claude plugin add @cryptocom/cdcx-cli
+claude mcp add cdcx -- npx -y @cryptocom/cdcx-cli@latest mcp
 
-# Or configure manually in .claude/settings.json:
+# Other tools: add this to the tool's own MCP config file:
 # "mcpServers": {
 #   "cdcx": {
 #     "command": "npx",

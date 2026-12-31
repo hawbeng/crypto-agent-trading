@@ -10,7 +10,7 @@ cdcx auth login --oauth
 
 Opens a browser for OAuth authentication. Credentials are persisted automatically across sessions.
 
-If authentication fails or credentials are missing, you MUST immediately execute `cdcx auth login --oauth` via Bash tool. The command requires ~120s timeout as it waits for browser callback. Print the callback url to users
+If authentication fails or credentials are missing, run `cdcx auth login --oauth` with a timeout of about 120s, because it waits for the browser callback, and show the user the callback URL. If the command is blocked by a permission rule, ask the user to run it themselves.
 
 ## Verify
 
