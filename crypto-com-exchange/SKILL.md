@@ -279,7 +279,7 @@ cdcx account summary -o json                        # Cash
 cdcx account positions -o json                      # Open positions
 cdcx trade open-orders -o json                      # Pending orders
 cdcx advanced open-orders -o json                   # Advanced orders
-cdcx history trades --start-time $(date -v-1d +%s)000 -o json  # Yesterday's fills
+cdcx history trades --start-time $(( $(date +%s) - 86400 ))000 -o json  # Last 24 hours of fills
 ```
 
 ### Emergency Flatten
@@ -297,7 +297,7 @@ cdcx account positions -o json                      # Verify flat
 
 ## Important Notes
 
-- Instrument names are case-sensitive: `BTC_USDT` not `btc_usd`. Spot uses `_` (e.g. `BTC_USDT`), perps use `-PERP` (e.g. `BTC-PERP`)
+- Instrument names are case-sensitive: `BTC_USDT` not `btc_usd`. Spot uses `_` (e.g. `BTC_USDT`), perps use `-PERP` (e.g. `BTCUSD-PERP`)
 - Prices in the API are strings — cast to float/decimal before arithmetic
 - `c` in ticker response is a ratio, not percentage: `0.0257` means +2.57%
 - Always supply `--client-oid` for order correlation
@@ -312,7 +312,7 @@ cdcx account positions -o json                      # Verify flat
 
 ## Agent Behavior
 
-1. Always `--dry-run` before live orders on new strategies
+1. Always `--dry-run` before live orders
 2. Confirm with user before any `mutate` tier action in production — ask for "CONFIRM"
 3. Never display full API secrets — mask credentials (first 5 + last 4 for key, last 5 only for secret)
 4. Default to `--output json` for programmatic consumption

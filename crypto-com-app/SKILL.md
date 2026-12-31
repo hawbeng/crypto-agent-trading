@@ -25,9 +25,9 @@ This skill requires your agent platform to support the following capabilities. I
 | **Persistent memory** | No | Used for `confirmation_required` preference. If unsupported, default to always confirming trades |
 | **Elapsed-time awareness** | No | Used to check quote expiry (`countdown` field). If unsupported, always attempt confirmation and handle `invalid_quotation` errors gracefully |
 
-## CRITICAL: How This Skill Works
+## How This Skill Works
 
-**You MUST use the TypeScript scripts for ALL API interactions. NEVER call the API directly with `curl`, `fetch`, or any other HTTP method.**
+Use the TypeScript scripts for all API interactions, not `curl`, `fetch` or another HTTP method.
 
 The scripts handle request signing, error handling, and response formatting. If you bypass them:
 - The request will fail (missing HMAC signature)
@@ -62,7 +62,7 @@ The scripts handle request signing, error handling, and response formatting. If 
 
 ## Script Commands
 
-**ALL API interactions MUST go through these scripts.** They handle signing, execution, filtering, and error formatting. Run the appropriate command below via shell, then parse the JSON output.
+Run the appropriate command below via shell, then parse the JSON output.
 
 **Prerequisite:** `npx tsx` (Node.js 18+ required; `tsx` is fetched automatically by `npx`).
 
@@ -366,7 +366,7 @@ When the user asks to buy, sell, or swap crypto, **always** follow this three-st
 - **Idempotency:** Revoking an already-revoked key is not an error; treat it the same as a successful revocation.
 
 ### 7. Balance Display Format
-- **Fiat Header:** "🏦 Fiat Balances"
+- **Cash Header:** "🏦 Cash Balances"
 - **Crypto Header:** "🪙 Crypto Balances"
 - Always list Fiat section before Crypto section when both are requested.
 - **Never display zero-balance assets.** Only show assets with a balance greater than 0. If all assets in a category are zero, show "No holdings" under that header.
